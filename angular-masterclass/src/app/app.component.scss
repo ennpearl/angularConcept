@@ -1,0 +1,20 @@
+/* Angular Masterclass: App shell styles
+   Concepts: component-scoped styling (SCSS). */
+
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.app-shell {
+  height: 100vh;
+}
+
+.app-sidenav {
+  width: 260px;
+}
+
+.active-link {
+  background: rgba(0, 0, 0, 0.06);
+}
+

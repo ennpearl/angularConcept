@@ -1,0 +1,20 @@
+# Dependencies & build output
+**/node_modules/
+**/dist/
+**/.angular/cache/
+
+# Logs & debug
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.idea/
+*.sublime-workspace
+.history/
+
+# Environment (keep local secrets out of git)
+.env
+.env.*.local

@@ -1,0 +1,22 @@
+<!-- Angular Masterclass: Department list template
+     Concepts: @for control flow, built-in currency pipe. -->
+
+<div class="p-4">
+  <mat-card>
+    <mat-card-title class="p-4 pb-0">Departments</mat-card-title>
+    <mat-card-content class="p-4 pt-2">
+      <div class="grid gap-2">
+        @for (d of departments(); track d.id) {
+          <div class="flex items-center justify-between border rounded-lg p-3">
+            <div>
+              <div class="font-medium">{{ d.name }}</div>
+              <div class="text-xs text-gray-500">{{ d.location }}</div>
+            </div>
+            <div class="text-sm">{{ d.budget | currency:'INR':'symbol':'1.0-0' }}</div>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

@@ -1,0 +1,78 @@
+<!-- Angular Masterclass: Employee list template
+     Concepts: Reactive forms valueChanges, *ngFor + trackBy, NgClass, custom pipes/directives,
+     structural directive (*appPermission), routerLink, new control flow (@if). -->
+
+<div class="p-4 grid gap-4">
+  <div class="flex items-center justify-between gap-3 flex-wrap">
+    <div>
+      <div class="text-2xl font-semibold">Employees</div>
+      <div class="text-sm text-gray-600">Search uses RxJS debounce + switchMap.</div>
+    </div>
+
+    <a
+      *appPermission="['ADMIN','HR']"
+      mat-raised-button
+      color="primary"
+      routerLink="/employees/new">
+      <mat-icon>person_add</mat-icon>
+      New Employee
+    </a>
+  </div>
+
+  <mat-card>
+    <mat-card-content class="p-4 grid gap-3">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Search</mat-label>
+        <input matInput [formControl]="search" placeholder="Name, email, skill…" />
+        <mat-hint>Debounce: 250ms</mat-hint>
+      </mat-form-field>
+
+      @if (loading()) {
+        <div class="text-sm text-gray-500">Loading…</div>
+      }
+
+      <table mat-table [dataSource]="employees()" class="w-full">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td
+            mat-cell
+            *matCellDef="let e"
+            [ngClass]="{ 'font-semibold': e.status === 'ACTIVE', 'opacity-70': e.status !== 'ACTIVE' }"
+            appHighlight="#e8f5e9">
+            <a class="underline" [routerLink]="['/employees', e.id]">{{ e.firstName }} {{ e.lastName }}</a>
+            <div class="text-xs text-gray-500">{{ e.email }}</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="dept">
+          <th mat-header-cell *matHeaderCellDef>Dept</th>
+          <td mat-cell *matCellDef="let e">#{{ e.departmentId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="salary">
+          <th mat-header-cell *matHeaderCellDef>Salary</th>
+          <td mat-cell *matCellDef="let e">{{ e.salary | salary }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="hireDate">
+          <th mat-header-cell *matHeaderCellDef>Hired</th>
+          <td mat-cell *matCellDef="let e">{{ e.hireDate | dateFormat }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['name','dept','salary','hireDate']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name','dept','salary','hireDate'];"></tr>
+      </table>
+
+      <!-- Old syntax *ngFor + trackBy demo (separate from mat-table) -->
+      <div class="pt-4 border-t">
+        <div class="text-xs text-gray-500 mb-2">Old syntax demo: *ngFor trackBy</div>
+        <div class="grid gap-1">
+          <div *ngFor="let e of employees(); trackBy: trackById" class="text-xs text-gray-700">
+            #{{ e.id }} – {{ e.firstName }} {{ e.lastName }} ({{ e.status }})
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

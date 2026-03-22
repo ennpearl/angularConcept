@@ -1,0 +1,43 @@
+<!-- Angular Masterclass: Employee detail template
+     Concepts: @if/@switch, built-in pipes (json, uppercase), custom pipes, RouterLink. -->
+
+<div class="p-4">
+  @if (!employee()) {
+    <mat-card>
+      <mat-card-content class="p-4 text-sm text-gray-500">Employee not found.</mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card>
+      <mat-card-title class="p-4 pb-0">
+        <span #titleEl tabindex="-1">{{ employee()!.firstName }} {{ employee()!.lastName }}</span>
+      </mat-card-title>
+      <mat-card-content class="p-4 pt-2 grid gap-2">
+        <div class="text-sm text-gray-600">{{ employee()!.title | uppercase }}</div>
+
+        @switch (employee()!.status) {
+          @case ('ACTIVE') { <div class="text-xs text-green-700">Active</div> }
+          @case ('INACTIVE') { <div class="text-xs text-gray-600">Inactive</div> }
+          @default { <div class="text-xs text-gray-600">Unknown</div> }
+        }
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <div><span class="text-gray-500">Email:</span> {{ employee()!.email }}</div>
+          <div><span class="text-gray-500">Phone:</span> {{ employee()!.phone }}</div>
+          <div><span class="text-gray-500">Salary:</span> {{ employee()!.salary | salary }}</div>
+          <div><span class="text-gray-500">Hire date:</span> {{ employee()!.hireDate | dateFormat }}</div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <a mat-stroked-button routerLink="/employees">Back</a>
+          <a mat-raised-button color="primary" [routerLink]="['/employees', employee()!.id, 'edit']">Edit</a>
+        </div>
+
+        <details class="pt-4">
+          <summary class="cursor-pointer text-xs text-gray-600">Debug (json pipe)</summary>
+          <pre class="text-xs bg-gray-50 p-2 rounded overflow-auto">{{ employee() | json }}</pre>
+        </details>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+
